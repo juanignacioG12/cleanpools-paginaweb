@@ -1,0 +1,110 @@
+/* Clean Pools SJ — recorrido 3D atado al scroll */
+#escena,.velo,.riel,.regla,.paso,.cierre{display:none}
+.lienzo{display:contents}
+
+.con3d .hero{display:block;overflow:visible;min-height:0;height:760vh;background:#03101C}
+.con3d .lienzo{--bajo:calc(100lvh - 100svh);display:block;position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;color:#fff;
+  background:linear-gradient(#7f9bb2,#cdd7db 55%,#8b8a5c)}
+.con3d .hero-bg,.con3d .hero-ov{display:none}
+.con3d #escena{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
+.con3d #escena.lista{opacity:1}
+.con3d .velo{display:block;position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(3,16,28,.82) 0%,rgba(3,16,28,.62) 26%,rgba(3,16,28,.18) 48%,rgba(3,16,28,0) 62%),linear-gradient(0deg,rgba(3,16,28,.45),rgba(3,16,28,0) 34%)}
+.con3d .hero-content{position:absolute;left:5vw;bottom:calc(var(--bajo) + 11vh);padding:0;max-width:min(560px,42vw);animation:none;will-change:transform,opacity}
+.con3d .scroll-hint{bottom:calc(var(--bajo) + 14px);color:rgba(237,247,255,.8)}
+
+/* riel de los 5 pasos */
+.con3d .riel{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;position:absolute;top:84px;left:5vw;right:5vw;list-style:none;visibility:hidden}
+/* sombra detrás de los nombres, solo cuando aparecen */
+.con3d .riel::before{content:'';position:absolute;top:-90px;left:-6vw;right:-6vw;height:210px;background:linear-gradient(180deg,rgba(3,16,28,.62) 40%,rgba(3,16,28,0));pointer-events:none}
+.riel button{position:relative;display:block;width:100%;padding:8px 0;background:none;border:0;color:rgba(255,255,255,.82);font:700 .78rem/1.3 'Manrope',sans-serif;text-align:left;cursor:pointer;text-shadow:0 1px 6px rgba(3,16,28,.7);transition:color .2s}
+.riel button.on,.riel button:hover{color:#fff}
+.riel button:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:4px}
+.riel i{display:block;height:4px;border-radius:4px;background:rgba(3,16,28,.42);overflow:hidden;margin-bottom:8px}
+.riel i b{display:block;height:100%;background:#fff;border-radius:4px;transform:scaleX(0);transform-origin:left}
+
+/* regla: nivel del agua en centímetros */
+.con3d .regla{display:block;position:absolute;right:5vw;top:50%;margin-top:-23vh;height:42vh;width:112px;visibility:hidden;text-shadow:0 1px 8px rgba(3,16,28,.75)}
+.regla-tubo{position:absolute;right:0;top:0;bottom:0;width:22px;border-radius:5px;overflow:hidden;background:rgba(3,16,28,.45);box-shadow:0 0 0 1.5px rgba(255,255,255,.75)}
+.regla-agua{position:absolute;inset:0;transform-origin:bottom;background:#12a5cf;transition:background-color .3s}
+.regla-agua.verde{background:#76862d}
+.regla-marcas{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.85) 0 1.5px,transparent 1.5px 6.6667%);-webkit-mask:linear-gradient(90deg,#000 45%,transparent 45%);mask:linear-gradient(90deg,#000 45%,transparent 45%)}
+.regla-txt{position:absolute;right:36px;top:0;text-align:right;line-height:1}
+.regla-n{display:block;font:800 2.6rem/1 'Manrope',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.regla-txt span{display:block;margin-top:6px;font-size:.78rem;font-weight:700;line-height:1.3}
+
+/* textos de cada paso */
+.con3d .paso,.con3d .cierre{display:block;position:absolute;left:5vw;bottom:calc(var(--bajo) + 15vh);width:min(430px,38vw);opacity:0;visibility:hidden;will-change:transform,opacity}
+.paso h2,.cierre h2{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(1.9rem,3.7vw,3.3rem);line-height:1.08;letter-spacing:-.02em;margin-bottom:12px;text-wrap:balance}
+.paso p,.cierre p{font-size:1rem;line-height:1.65;color:rgba(240,248,255,.92);max-width:38ch}
+.con3d .cierre{width:min(520px,44vw)}
+.cierre p{margin-bottom:22px}
+.cierre .hero-actions{margin-bottom:0}
+
+/* el resto de la página acompaña al scroll */
+.ritmo .reveal{transition:none}
+.ritmo .reveal.ya{opacity:1;transform:none;transition:border-color .3s,transform .3s,box-shadow .3s}
+#avance{position:fixed;top:63px;left:0;right:0;height:3px;z-index:501;background:var(--sky);transform:scaleX(0);transform-origin:left;pointer-events:none}
+
+@media(max-width:960px),(max-aspect-ratio:1/1){
+  .con3d .hero{height:680vh}
+  .con3d .velo{background:linear-gradient(0deg,rgba(3,16,28,.94) 0%,rgba(3,16,28,.82) 26%,rgba(3,16,28,.36) 45%,rgba(3,16,28,0) 58%)}
+  .con3d .hero-content{left:6vw;right:6vw;max-width:560px;bottom:calc(var(--bajo) + 34px)}
+  .con3d .hero-content .hero-desc{margin-bottom:18px}
+  .con3d .hero-content .hero-actions{flex-direction:row;margin-bottom:18px;gap:8px;padding-right:0}
+  .con3d .hero-content .btn-wa,.con3d .hero-content .btn-ghost{padding:12px 16px;font-size:.82rem}
+  .con3d .hero-trust{padding-right:80px}
+  .con3d .scroll-hint{display:none}
+  .con3d .riel{top:76px;left:6vw;right:6vw;gap:6px}
+  .riel button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .riel button{padding:14px 0}
+  .riel i{margin:0}
+  .con3d .regla{top:124px;margin:0;right:6vw;height:25vh}
+  .regla-n{font-size:2rem}
+  .con3d .paso,.con3d .cierre{left:6vw;width:auto;right:92px;max-width:520px;bottom:calc(var(--bajo) + 56px)}
+  .paso p,.cierre p{font-size:.95rem;line-height:1.55}
+  .cierre .hero-actions{flex-direction:column;align-items:flex-start;gap:8px}
+}
+@media(max-height:560px) and (orientation:landscape){
+  .con3d .hero-trust,.con3d .hero-badge{display:none}
+  .con3d .regla{height:36vh;margin-top:-14vh}
+  .con3d .paso,.con3d .cierre,.con3d .hero-content{bottom:calc(var(--bajo) + 18px)}
+}
+
+.con3d .hero-badge{background:rgba(3,16,28,.6)}
+@media(max-width:480px){.con3d .hero-badge{font-size:.6rem;letter-spacing:.05em;padding:5px 11px;white-space:nowrap}}
+
+/* paso suave entre páginas */
+@view-transition{navigation:auto}
+
+/* inicio: recorrido más corto y elección de servicio sobre la vista aérea */
+.con3d .hero[data-escena=inicio]{height:560vh}
+.con3d .eleccion{inset:0;width:auto;max-width:none;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 7vw;pointer-events:none}
+.eleccion h2{position:absolute;top:92px;left:0;right:0;text-align:center;margin:0;padding:0 5vw;color:#03101C}
+.eleccion .lado{pointer-events:auto;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:16px;padding:28px;color:#fff;text-align:center;text-shadow:0 1px 3px rgba(3,16,28,.9),0 2px 16px rgba(3,16,28,.8);background:radial-gradient(closest-side,rgba(3,16,28,.5),rgba(3,16,28,0))}
+.eleccion strong{font-size:1.3rem;font-weight:800;line-height:1.25;max-width:14em;text-wrap:balance}
+.ir{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:50px;background:#fff;color:#03101C;font-weight:800;font-size:.95rem;text-shadow:none;box-shadow:0 8px 26px rgba(3,16,28,.35);transition:transform .2s,background .2s}
+.lado:hover .ir{transform:translateY(-2px);background:#d9f4ff}
+.lado:focus-visible{outline:3px solid #fff;outline-offset:-6px;border-radius:20px}
+
+/* tarjetas de servicio que llevan a su animación */
+.svc.con-viaje h3 a{color:inherit}
+.svc.con-viaje h3 a::after{content:'';position:absolute;inset:0;border-radius:var(--r)}
+.svc.con-viaje h3 a:focus-visible{outline:none}
+.svc.con-viaje:has(h3 a:focus-visible){outline:3px solid var(--sky);outline-offset:3px}
+.svc.con-viaje .btn-consult{position:relative;z-index:1}
+.svc.con-viaje .btn-consult.ver{z-index:0;background:var(--accent);border-color:var(--accent);color:#fff;margin-right:6px}
+
+/* regla de pH */
+.ph .regla-tubo{background:linear-gradient(0deg,#f4d03a 0%,#f0a04a 25%,#ee7b62 45%,#dd4a78 70%,#b32a86 100%)}
+.ph .regla-agua{inset:auto 0;height:5px;margin-bottom:-2.5px;background:#fff;box-shadow:0 0 0 1.5px #03101C;transition:none}
+
+@media(max-width:960px),(max-aspect-ratio:1/1){
+  .con3d .hero[data-escena=inicio]{height:520vh}
+  .con3d .eleccion{inset:0 0 var(--bajo)}
+}
+@media(max-aspect-ratio:1/1){
+  .con3d .eleccion{grid-template-columns:1fr;grid-template-rows:1fr 1fr;padding:118px 0 6vh}
+  .eleccion h2{top:84px;font-size:1.7rem}
+  .eleccion .lado{padding:14px 20px;gap:12px}
+}

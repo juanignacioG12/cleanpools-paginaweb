@@ -23,7 +23,11 @@
 <meta name="twitter:description" content="Mantenimiento, limpieza profunda y recuperación de agua de piscinas en San Juan. Presupuesto sin cargo por WhatsApp.">
 <meta name="twitter:image" content="https://cleanpools-paginaweb.vercel.app/og-image.jpg">
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="preload" as="image" href="img/hero.webp">
+<script>
+// Con WebGL2 y sin "reducir movimiento" se muestra el recorrido 3D; si no, queda la portada con foto
+(function(h){try{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;h.classList.add('ritmo');
+if(document.createElement('canvas').getContext('webgl2'))h.classList.add('con3d')}catch(e){}})(document.documentElement);
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
@@ -499,6 +503,7 @@ img{max-width:100%}
   .plan:hover{transform:none}
 }
 </style>
+<link rel="stylesheet" href="css/piscina3d.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -544,6 +549,7 @@ img{max-width:100%}
 <body>
 
 <!-- ══ NAV — ÚNICO MENÚ HORIZONTAL ══ -->
+<div id="avance" aria-hidden="true"></div>
 <nav id="nav">
   <a class="logo" href="#"><img src="img/logo.webp" alt="Clean Pools SJ"></a>
 
@@ -592,7 +598,10 @@ img{max-width:100%}
 <!-- NO HAY DRAWER LATERAL, NO HAY SELECT NATIVO, NO HAY PANEL TRANSPARENTE -->
 
 <!-- HERO -->
-<section class="hero">
+<section class="hero" id="recorrido" data-escena="inicio">
+ <div class="lienzo">
+  <canvas id="escena" aria-hidden="true"></canvas>
+  <div class="velo"></div>
   <div class="hero-bg"></div>
   <div class="hero-ov"></div>
   <div class="hero-content">
@@ -609,6 +618,15 @@ img{max-width:100%}
     </div>
   </div>
   <div class="scroll-hint"><div class="scroll-line"></div><span>Scroll</span></div>
+  <div class="paso"><h2>Agua que da ganas de meterse</h2><p>Mantenimiento, limpieza profunda y cuidado del agua en San Juan.</p></div>
+  <div class="paso"><h2>Limpia también en el fondo</h2><p>Cada visita incluye limpieza completa y control de pH, cloro y alcalinidad.</p></div>
+  <div class="paso"><h2>Vos disfrutás, nosotros nos ocupamos</h2><p>Más de 150 clientes confían en nosotros cada temporada.</p></div>
+  <div class="cierre eleccion">
+    <h2>¿Cómo está tu pileta?</h2>
+    <a class="lado" href="limpieza-profunda.html"><strong>Verde o abandonada</strong><span class="ir">Ver limpieza profunda</span></a>
+    <a class="lado" href="mantenimiento.html"><strong>En uso, y la quiero siempre lista</strong><span class="ir">Ver mantenimiento</span></a>
+  </div>
+ </div>
 </section>
 
 <!-- STATS -->
@@ -655,9 +673,9 @@ img{max-width:100%}
     <p class="section-sub reveal">Desde el mantenimiento de rutina hasta la recuperación total del agua. Cada servicio está pensado para que vos no tengas que preocuparte por nada — nosotros nos ocupamos, vos disfrutás.</p>
     <div class="services-grid">
 
-      <div class="svc reveal">
+      <div class="svc reveal con-viaje">
         <div class="svc-icon">🔄</div>
-        <h3>Mantenimiento de Piscinas</h3>
+        <h3><a href="mantenimiento.html">Mantenimiento de Piscinas</a></h3>
         <p>Visitas periódicas para que tu piscina esté siempre lista, sin que tengas que pensar en ella.</p>
         <ul class="svc-list">
           <li>Aspirado de fondo</li>
@@ -666,13 +684,13 @@ img{max-width:100%}
           <li>Limpieza de skimmer</li>
           <li>Control químico y asesoramiento según las necesidades de la piscina</li>
         </ul>
-        <a class="btn-consult" href="https://wa.me/5492645494145?text=Hola%2C+quiero+consultar+por+mantenimiento" target="_blank" rel="noopener noreferrer">Consultar →</a>
+        <span class="btn-consult ver" aria-hidden="true">Ver paso a paso</span> <a class="btn-consult" href="https://wa.me/5492645494145?text=Hola%2C+quiero+consultar+por+mantenimiento" target="_blank" rel="noopener noreferrer">Consultar →</a>
       </div>
 
-      <div class="svc reveal">
+      <div class="svc reveal con-viaje">
         <div class="svc-icon">✨</div>
         <span class="svc-badge">Ideal para inicio o recuperación de temporada</span>
-        <h3>Limpieza Profunda</h3>
+        <h3><a href="limpieza-profunda.html">Limpieza Profunda</a></h3>
         <p>Una puesta a punto integral que deja tu piscina como nueva, lista para el verano.</p>
         <ul class="svc-list">
           <li>Vaciado completo</li>
@@ -681,7 +699,7 @@ img{max-width:100%}
           <li>Revisión y limpieza superficial del sistema de filtrado</li>
         </ul>
         <div class="svc-result">✔ Lista para comenzar a llenarse el mismo día</div>
-        <a class="btn-consult" href="https://wa.me/5492645494145?text=Hola%2C+quiero+consultar+por+limpieza+profunda" target="_blank" rel="noopener noreferrer">Consultar →</a>
+        <span class="btn-consult ver" aria-hidden="true">Ver paso a paso</span> <a class="btn-consult" href="https://wa.me/5492645494145?text=Hola%2C+quiero+consultar+por+limpieza+profunda" target="_blank" rel="noopener noreferrer">Consultar →</a>
       </div>
 
       <div class="svc reveal" id="recuperacion-agua">
@@ -1118,7 +1136,7 @@ function sendF(e){e.preventDefault();const f=e.target,n=f.querySelector('input[t
 
 // Reveal
 const obs=new IntersectionObserver(entries=>entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('vis'),i*50);}),{threshold:.07});
-document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+if(!document.documentElement.classList.contains('ritmo'))document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
 // Accesibilidad: imágenes ampliables operables con teclado, FAQ, año
 document.querySelectorAll('[onclick^="openLb"]').forEach(el=>{
@@ -1148,5 +1166,6 @@ function flipPlan(btn,open){
   wrap.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 </script>
+<script src="js/piscina3d.js"></script>
 </body>
 </html>
